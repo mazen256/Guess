@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -51,3 +54,17 @@ jobs:
         with:
           name: guess-the-animal-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk GuessTheAnimal.apk
+          if gh release view v1.0-latest >/dev/null 2>&1; then
+            gh release upload v1.0-latest GuessTheAnimal.apk --clobber
+          else
+            gh release create v1.0-latest GuessTheAnimal.apk \
+              --latest \
+              --title "Guess The Animal - Android APK" \
+              --notes "Download GuessTheAnimal.apk directly and install it on your Android device."
+          fi
