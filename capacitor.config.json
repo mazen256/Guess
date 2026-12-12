@@ -1,0 +1,13 @@
+{
+  "appId": "com.guesstheanimal.offline",
+  "appName": "Guess The Animal",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#30B536"
+  }
+}
