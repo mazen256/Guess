@@ -1,0 +1,6 @@
+{
+  "name": "Guess the Animal - لعبة خمن الحيوان",
+  "description": "An offline-capable bilingual (Arabic & English) cartoon board game where players ask Yes/No trait questions to deduce the secret animal against a smart AI or up to 3 players over local Wi-Fi/Hotspot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
